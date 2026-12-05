@@ -1,0 +1,72 @@
+{
+  "serial": {
+    "port": "COM9",
+    "baudrate": 9600,
+    "parity": "N",
+    "bytesize": 8,
+    "stopbits": 1,
+    "timeout_seconds": 1.2,
+    "frame_gap_seconds": 0.06
+  },
+  "monitoring": {
+    "poll_interval_seconds": 3,
+    "history_points": 180,
+    "csv_logging": true
+  },
+  "web": {
+    "host": "127.0.0.1",
+    "port": 5000
+  },
+  "meters": {
+    "dc_charging": {
+      "enabled": true,
+      "label": "DC Generation / Battery Charging",
+      "model": "MFM-14DC-M1",
+      "slave_id": 1,
+      "function": 3,
+      "float_layout": "CDAB",
+      "registers": {
+        "kwh_whole": 0,
+        "kwh_fraction": 2,
+        "voltage": 4,
+        "current": 6,
+        "power": 8,
+        "power_unit": 10
+      }
+    },
+    "dc_discharging": {
+      "enabled": true,
+      "label": "DC Load Consumption / Battery Discharging",
+      "model": "MFM-14DC-M1",
+      "slave_id": 2,
+      "function": 3,
+      "float_layout": "CDAB",
+      "registers": {
+        "kwh_whole": 0,
+        "kwh_fraction": 2,
+        "voltage": 4,
+        "current": 6,
+        "power": 8,
+        "power_unit": 10
+      }
+    },
+    "ac_load": {
+      "enabled": true,
+      "label": "AC Load Output",
+      "model": "MFM-13-M1-E5-00",
+      "slave_id": 3,
+      "function": 3,
+      "float_layout": "ABCD",
+      "registers": {
+        "kwh_whole": 0,
+        "kwh_fraction": 2,
+        "voltage": 12,
+        "voltage_unit": 14,
+        "current": 44,
+        "power": 84,
+        "power_unit": 86
+      },
+      "note": "AC addresses use the published MFM-13-M1 family register map. Verify with your exact E5-00 manual and the meter LCD."
+    }
+  }
+}

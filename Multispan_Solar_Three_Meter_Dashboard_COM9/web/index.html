@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f9fc">
+  <title>Multispan | Solar Energy Monitoring</title>
+  <link href="/style.css" rel="stylesheet">
+</head>
+<body>
+  <div class="shell">
+    <header class="header">
+      <div class="brand">
+        <span class="brand-icon" aria-hidden="true">◈</span>
+        <div>
+          <div class="brand-top">MULTISPAN • SOLAR MONITORING</div>
+          <h1>Energy Monitoring Dashboard</h1>
+        </div>
+      </div>
+      <div class="head-right">
+        <div class="live-pill" id="overall-status"><span class="status-dot"></span><span>Connecting to meters…</span></div>
+        <div class="live-time" id="local-time">—</div>
+      </div>
+    </header>
+
+    <main>
+      <section class="top-panel" aria-label="Connection information">
+        <div class="top-entry"><span class="overline">SERIAL PORT</span><strong id="port-value">COM9</strong><small>Shared RS485 adapter</small></div>
+        <div class="top-entry"><span class="overline">BAUD RATE</span><strong id="baud-value">9600</strong><small>Modbus RTU</small></div>
+        <div class="top-entry"><span class="overline">METER STATUS</span><strong id="meters-online">0 / 3</strong><small>Live connected devices</small></div>
+        <div class="top-entry"><span class="overline">LAST POLL</span><strong id="last-poll">—</strong><small id="poll-rate">Every 3 seconds</small></div>
+        <div class="top-actions">
+          <button type="button" id="ports-button" class="outline-button">Check COM Ports</button>
+          <button type="button" id="export-button" class="primary-button">Download CSV</button>
+        </div>
+      </section>
+
+      <div class="connection-message" id="connection-message" role="status">Waiting for the first real Modbus response. No demonstration readings are used.</div>
+
+      <section class="section-bar" aria-label="Meter readings heading">
+        <div><p class="eyebrow">LIVE MONITORING</p><h2>System measurements</h2></div>
+        <div class="section-hint">Read-only • 32-bit Float • Actual meter readings</div>
+      </section>
+
+      <section class="meter-layout">
+        <article class="meter-panel" id="panel-dc_charging">
+          <div class="meter-head"><span class="meter-symbol charging">↯</span><div class="meter-head-text"><h3>DC Generation / Battery Charging</h3><p>DC MFM-14DC-M1 <span id="id-dc_charging">• Slave ID —</span></p></div><span class="meter-state" id="state-dc_charging">WAITING</span></div>
+          <div class="metrics">
+            <div class="metric"><span>DC Voltage</span><div><strong id="dc_charging-voltage_v">—</strong><em>V</em></div></div>
+            <div class="metric"><span>DC Current</span><div><strong id="dc_charging-current_a">—</strong><em>A</em></div></div>
+            <div class="metric"><span>Charging Power</span><div><strong id="dc_charging-power_kw">—</strong><em>kW</em></div></div>
+            <div class="metric"><span>Charged Energy</span><div><strong id="dc_charging-energy_kwh">—</strong><em>kWh</em></div></div>
+          </div>
+          <div class="meter-error" id="error-dc_charging">No meter response yet.</div>
+        </article>
+        <article class="meter-panel" id="panel-dc_discharging">
+          <div class="meter-head"><span class="meter-symbol discharging">↘</span><div class="meter-head-text"><h3>DC Load / Battery Discharging</h3><p>DC MFM-14DC-M1 <span id="id-dc_discharging">• Slave ID —</span></p></div><span class="meter-state" id="state-dc_discharging">WAITING</span></div>
+          <div class="metrics">
+            <div class="metric"><span>DC Voltage</span><div><strong id="dc_discharging-voltage_v">—</strong><em>V</em></div></div>
+            <div class="metric"><span>DC Current</span><div><strong id="dc_discharging-current_a">—</strong><em>A</em></div></div>
+            <div class="metric"><span>Discharge Power</span><div><strong id="dc_discharging-power_kw">—</strong><em>kW</em></div></div>
+            <div class="metric"><span>Discharged Energy</span><div><strong id="dc_discharging-energy_kwh">—</strong><em>kWh</em></div></div>
+          </div>
+          <div class="meter-error" id="error-dc_discharging">No meter response yet.</div>
+        </article>
+        <article class="meter-panel" id="panel-ac_load">
+          <div class="meter-head"><span class="meter-symbol ac">⌁</span><div class="meter-head-text"><h3>AC Load Output</h3><p>AC MFM-13-M1-E5-00 <span id="id-ac_load">• Slave ID —</span></p></div><span class="meter-state" id="state-ac_load">WAITING</span></div>
+          <div class="metrics">
+            <div class="metric"><span>AC Voltage L1-N</span><div><strong id="ac_load-voltage_v">—</strong><em>V</em></div></div>
+            <div class="metric"><span>AC Current L1</span><div><strong id="ac_load-current_a">—</strong><em>A</em></div></div>
+            <div class="metric"><span>Load Active Power</span><div><strong id="ac_load-power_kw">—</strong><em>kW</em></div></div>
+            <div class="metric"><span>Consumed Energy</span><div><strong id="ac_load-energy_kwh">—</strong><em>kWh</em></div></div>
+          </div>
+          <div class="meter-error" id="error-ac_load">No meter response yet.</div>
+        </article>
+      </section>
+
+      <section class="section-bar graphs-heading">
+        <div><p class="eyebrow">TIME-WISE MONITORING</p><h2>Live measurement trends</h2></div>
+        <div class="section-hint">Successful Modbus readings only • timestamps on X-axis</div>
+      </section>
+      <section class="graph-layout">
+        <article class="graph-panel">
+          <div class="chart-header"><div><h3>DC Generation Voltage</h3><p>Solar / charging voltage versus time (V)</p></div><span class="graph-icon">☀</span></div>
+          <div class="legend"><span><i class="legend-dot charging"></i>DC generation</span></div>
+          <canvas id="generation-voltage-chart" aria-label="DC generation voltage versus time"></canvas>
+        </article>
+        <article class="graph-panel">
+          <div class="chart-header"><div><h3>AC Load Consumption</h3><p>Instantaneous active power versus time (kW)</p></div><span class="graph-icon">⌁</span></div>
+          <div class="legend"><span><i class="legend-dot ac"></i>AC load power</span></div>
+          <canvas id="ac-consumption-chart" aria-label="AC load power consumption versus time"></canvas>
+        </article>
+        <article class="graph-panel">
+          <div class="chart-header"><div><h3>AC Cumulative Energy</h3><p>Energy consumed over time (kWh)</p></div><span class="graph-icon">▤</span></div>
+          <div class="legend"><span><i class="legend-dot ac"></i>AC energy consumed</span></div>
+          <canvas id="ac-energy-chart" aria-label="Cumulative AC energy consumed versus time"></canvas>
+        </article>
+        <article class="graph-panel">
+          <div class="chart-header"><div><h3>Battery Discharging Current</h3><p>DC load current versus time (A)</p></div><span class="graph-icon">↘</span></div>
+          <div class="legend"><span><i class="legend-dot discharging"></i>Battery discharge</span></div>
+          <canvas id="battery-current-chart" aria-label="Battery discharging current versus time"></canvas>
+        </article>
+      </section>
+      <footer><span>Multispan Solar Energy Monitor • Local Windows dashboard</span><span>Meter values are read-only; no configuration or energy-reset commands are sent.</span></footer>
+    </main>
+  </div>
+  <script src="/dashboard.js" defer></script>
+</body>
+</html>
