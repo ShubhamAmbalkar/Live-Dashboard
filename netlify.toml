@@ -1,0 +1,9 @@
+# This repository is a Python (standard library + pyserial) desktop dashboard.
+# There is no JavaScript framework, package manager or build step: the browser UI
+# is plain HTML/CSS/JS in the web/ folder, and Netlify publishes it as-is.
+#
+# The /api/* endpoints come from app.py, which reads meters over a local COM port
+# (RS485). That cannot run on Netlify, so the hosted page shows the UI with a
+# "Local server unavailable" status until it is pointed at a reachable backend.
+[build]
+  publish = "Multispan_Solar_Three_Meter_Dashboard_COM9/web"
